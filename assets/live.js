@@ -1,6 +1,6 @@
 /* The living site: hydrate races / builds / memos / now from Parth OS.
    Reads ONLY status='live' rows via the anon key (RLS-gated, public-safe).
-   Fails silently — the static baseline is always the floor. */
+   Fails silently. The static baseline is always the floor. */
 (async function () {
   const URL = 'https://kvylsvvscpdzcbwqqaxm.supabase.co';
   const KEY = 'sb_publishable_4kKPuq9w15zHeRTQKdgp4Q_aRyuBbye';
@@ -18,7 +18,7 @@
 
   const body = document.body;
 
-  /* RAILS — new races slot into the log (newest first, after any future rows) */
+  /* RAILS: new races slot into the log (newest first, after any future rows) */
   if (body.classList.contains('p-rails')) {
     const races = document.querySelector('.races');
     if (races) {
@@ -38,7 +38,7 @@
     }
   }
 
-  /* BUILDS — new projects prepend to the ledger */
+  /* BUILDS: new projects prepend to the ledger */
   if (body.classList.contains('p-builds')) {
     const list = document.querySelector('.rows');
     if (list) {
@@ -60,7 +60,7 @@
     }
   }
 
-  /* LENS — published memos fill the shelf */
+  /* LENS: published memos fill the shelf */
   if (body.classList.contains('p-lens')) {
     const shelf = document.querySelector('.shelf');
     const memos = rows.filter(x => x.kind === 'memo');
@@ -75,7 +75,7 @@
     }
   }
 
-  /* INDEX — the latest 'now' line under the identity strip */
+  /* INDEX: the latest 'now' line under the identity strip */
   if (body.classList.contains('p-index')) {
     const now = rows.find(x => x.kind === 'now');
     const strip = document.querySelector('.idstrip');
