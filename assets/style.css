@@ -317,3 +317,10 @@ h2.mlabel{ text-shadow:none; letter-spacing:.2em; line-height:1.4; }
 .rv{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
 .rv.in{ opacity:1; transform:none; }
 @media (prefers-reduced-motion: reduce){ .rv{ opacity:1; transform:none; transition:none; } }
+
+/* Shipped-in-2026 ledger (Builds) */
+.ledger{ list-style:none; margin:18px 0 0; padding:0; border-top:2px solid currentColor; }
+.ledger li{ display:grid; grid-template-columns:78px 1fr auto; gap:6px 16px; align-items:baseline; padding:12px 0; border-bottom:1px dashed rgba(0,0,0,.25); }
+.ledger .ld{ font-family:'Space Mono',monospace; font-weight:700; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+.ledger .lt{ font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; opacity:.7; white-space:nowrap; }
+@media (max-width:560px){ .ledger li{ grid-template-columns:64px 1fr; } .ledger .lt{ grid-column:2; } }
