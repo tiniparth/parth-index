@@ -32,6 +32,25 @@
     <p class="rv in standfirst">Mine get a status, and a decision.</p>
 
     <div class="rows">
+      <div class="row live rv">
+        <div class="row-top"><span class="name">Solar Design Desk</span><span class="status">&#9679; live, built at Workwise</span></div>
+        <div class="bar" role="img" aria-label="Status: live"><b style="width:70%;"></b></div>
+        <p class="note">Drop in a solar tender and the site KMZ. Get back an indicative plant layout and a source&#8209;tagged quantity BOQ, before the bid is due. Built for solar EPC bidders; first version in two days.</p>
+        <p class="meta">next.js &middot; claude &middot; srtm terrain &middot; nasa power irradiance &middot; vercel blob &rarr; team&#8209;only</p>
+        <details class="xp-more">
+          <summary>open the file</summary>
+          <div class="xp-body">
+            <p><b>The itch:</b> a solar EPC bidding on a utility tender gets hundreds of pages and a map file, and has to fill in every quantity behind lump&#8209;sum price lines. Design tools like RatedPower and PVcase start from a boundary and stop at a generic BOQ. Nobody reads the Indian tender pack and maps it into the owner&rsquo;s price schedule.</p>
+            <ul>
+              <li><b>Read the tender:</b> Claude pulls every design rule (modules per string, tracker pitch, DC loss limit, earth&#8209;pit density, feeder limits) with file, page and quote. The team edits before anything runs. A 600&#8209;page tender reads for about &#8377;220.</li>
+              <li><b>Confirm the land:</b> every KMZ layer gets a rule: use, exclude, keep clear by X metres, or ignore. Terrain and irradiance are fetched automatically.</li>
+              <li><b>Design and count:</b> a deterministic engine, not the model, lays out tracker rows or fixed tables, sizes stations and feeders, estimates energy, and builds the BOQ, split into supply and services. Every line carries a basis tag, so you know what came from the tender and what was inferred. Excel and KMZ export.</li>
+            </ul>
+            <p><b>The proof, three real tenders (2 MW to 900 MW):</b> the AI reading matched the team&rsquo;s manual reading on every design&#8209;driving value, and corrected two scope errors the manual reading had made. The 900 MW plant came out as 23,214 tracker rows. Against an independent design team&rsquo;s BOM on the small plant: structure steel 45.5 t vs 45.6 t, inverters an exact match, energy within 2.4% of the tender figure.</p>
+            <p><b>The honest line:</b> it is an indicative pre&#8209;bid design, not a construction drawing. Cable routes and earthing stay low&#8209;confidence until real substation and topography data come in.</p>
+          </div>
+        </details>
+      </div>
       <div class="row run rv">
         <div class="row-top"><span class="name">The LinkedIn desk</span><span class="status">&#9679; running</span></div>
         <div class="bar" role="img" aria-label="Status: running"><b style="width:72%;"></b></div>
